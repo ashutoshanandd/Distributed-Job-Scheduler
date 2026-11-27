@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: distributed-job-scheduler
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jobscheduler}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+
+  flyway:
+    enabled: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-please}
+    expiration-minutes: 60
+
+task:
+  scheduling:
+    pool:
+      size: 5
+
+scheduler:
+  worker-id: ""
+  worker-threads: 4
+  queue-capacity: 4
+  lease-seconds: 60
+
+  base-backoff-seconds: 2
+  max-backoff-seconds: 300
+  redis-lock-enabled: true
+  poll-interval-ms: 1000
+  heartbeat-interval-ms: 10000
+  reaper-interval-ms: 15000
+
+razorpay:
+  key:
+    id: ${RAZORPAY_KEY_ID}
+    secret: ${RAZORPAY_KEY_SECRET}

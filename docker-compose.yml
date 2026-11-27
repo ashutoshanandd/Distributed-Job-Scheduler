@@ -1,0 +1,54 @@
+# Two identical app instances = two competing workers on the same queue.
+x-app: &app
+  build: .
+  depends_on:
+    mysql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  environment: &app-env
+    DB_URL: "jdbc:mysql://mysql:3306/jobscheduler?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+    DB_USERNAME: root
+    DB_PASSWORD: root
+    REDIS_HOST: redis
+    JWT_SECRET: "docker-demo-secret-docker-demo-secret-docker-demo"
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: jobscheduler
+    ports: ["3307:3306"]
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app1:
+    <<: *app
+    environment:
+      <<: *app-env
+      SCHEDULER_WORKER_ID: worker-1
+    ports: ["8080:8080"]
+
+  app2:
+    <<: *app
+    environment:
+      <<: *app-env
+      SCHEDULER_WORKER_ID: worker-2
+    ports: ["8081:8080"]
+
+volumes:
+  mysql-data:
