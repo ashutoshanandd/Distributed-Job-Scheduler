@@ -1,5 +1,23 @@
+# Build files
 target/
+
+# IDE files
 .idea/
 *.iml
 .vscode/
+
+# Logs
 *.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.properties
+application-dev.properties
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jobscheduler.auth.AuthDtos.AuthResponse;
+import com.jobscheduler.auth.AuthDtos.GoogleLoginRequest;
 import com.jobscheduler.auth.AuthDtos.LoginRequest;
 import com.jobscheduler.auth.AuthDtos.RegisterRequest;
 
@@ -30,5 +31,10 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) {
         return authService.login(req);
+    }
+
+    @PostMapping("/google")
+    public AuthResponse googleLogin(@Valid @RequestBody GoogleLoginRequest req) {
+        return authService.googleLogin(req);
     }
 }

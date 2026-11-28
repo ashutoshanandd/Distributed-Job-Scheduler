@@ -28,7 +28,7 @@ public class User {
     @Column(nullable = false, unique = true, length = 190)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 100)
+    @Column(name = "password_hash", nullable = true, length = 100)
     private String passwordHash;
 
     @Column(name = "created_at", nullable = false)

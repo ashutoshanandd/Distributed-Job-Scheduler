@@ -54,6 +54,10 @@ app:
     secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-please}
     expiration-minutes: 60
 
+  google:
+    client-id: ${GOOGLE_CLIENT_ID}
+    client-secret: ${GOOGLE_CLIENT_SECRET}
+
 task:
   scheduling:
     pool:
@@ -76,3 +80,5 @@ razorpay:
   key:
     id: ${RAZORPAY_KEY_ID}
     secret: ${RAZORPAY_KEY_SECRET}
+
+

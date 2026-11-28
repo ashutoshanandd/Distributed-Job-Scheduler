@@ -11,7 +11,15 @@ public final class AuthDtos {
             @NotBlank @Email @Size(max = 190) String email,
             @NotBlank @Size(min = 8, max = 72) String password) {}
 
-    public record LoginRequest(@NotBlank String email, @NotBlank String password) {}
+    public record LoginRequest(
+            @NotBlank String email,
+            @NotBlank String password) {}
 
-    public record AuthResponse(String token, String tokenType, String email) {}
+    public record GoogleLoginRequest(
+            @NotBlank String idToken) {}
+
+    public record AuthResponse(
+            String token,
+            String tokenType,
+            String email) {}
 }
