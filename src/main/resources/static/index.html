@@ -91,25 +91,113 @@
     color: var(--muted);
     font-size: .9rem;
 }
-       .scroll {
+     .scroll {
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    overflow-x: hidden;
     margin-top: 14px;
 }
-        table { width:100%; border-collapse:collapse; font-size:.92rem; }
-        th { text-align:left; font-weight:600; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
-        td { padding:10px; border-bottom:1px solid var(--line); vertical-align:top; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-        tr:last-child td { border-bottom:0; }
-        .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-size:.8rem; font-weight:600; color:#fff; }
-        .empty { padding:28px 8px; text-align:center; color:var(--muted); }
-        .schedule-box { margin-top:14px; padding:14px; background:#F9F6FC; border:1px solid var(--line); border-radius:12px; }
-        .schedule-box label:first-child { margin-top:0; }
-        .schedule-info { color:var(--muted); font-size:.82rem; margin-top:8px; }
-        .checkbox-row { display:flex; align-items:center; gap:9px; }
-        .checkbox-row input { width:auto; }
-        .job-name { font-weight:600; white-space:normal; overflow-wrap:anywhere; }
-        .result-cell { white-space:normal; min-width:220px; overflow:visible; max-width:350px; }
+
+table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 8px 5px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+td {
+    padding: 9px 5px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Column widths */
+th:nth-child(1), td:nth-child(1) {
+    width: 5%;
+}
+
+th:nth-child(2), td:nth-child(2) {
+    width: 12%;
+}
+
+th:nth-child(3), td:nth-child(3) {
+    width: 12%;
+}
+
+th:nth-child(4), td:nth-child(4) {
+    width: 10%;
+}
+
+th:nth-child(5), td:nth-child(5) {
+    width: 15%;
+}
+
+th:nth-child(6), td:nth-child(6) {
+    width: 34%;
+}
+
+th:nth-child(7), td:nth-child(7) {
+    width: 12%;
+}
+
+.job-name {
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.result-cell {
+    white-space: normal;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+}
+
+.result-cell pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.result-cell code {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+.result-cell .pill {
+    white-space: normal;
+}
+
+@media(max-width: 1100px) {
+    table {
+        font-size: 0.7rem;
+    }
+
+    th, td {
+        padding: 7px 3px;
+    }
+
+    .btn {
+        padding: 7px 9px;
+        font-size: 0.7rem;
+    }
+}
         @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
 
 
