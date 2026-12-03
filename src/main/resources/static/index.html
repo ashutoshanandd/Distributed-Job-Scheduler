@@ -91,25 +91,69 @@
     color: var(--muted);
     font-size: .9rem;
 }
-       .scroll {
+     /* JOBS TABLE */
+.scroll {
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    overflow-x: hidden;
     margin-top: 14px;
 }
-        table { width:100%; border-collapse:collapse; font-size:.92rem; }
-        th { text-align:left; font-weight:600; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
-        td { padding:10px; border-bottom:1px solid var(--line); vertical-align:top; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-        tr:last-child td { border-bottom:0; }
-        .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-size:.8rem; font-weight:600; color:#fff; }
-        .empty { padding:28px 8px; text-align:center; color:var(--muted); }
-        .schedule-box { margin-top:14px; padding:14px; background:#F9F6FC; border:1px solid var(--line); border-radius:12px; }
-        .schedule-box label:first-child { margin-top:0; }
-        .schedule-info { color:var(--muted); font-size:.82rem; margin-top:8px; }
-        .checkbox-row { display:flex; align-items:center; gap:9px; }
-        .checkbox-row input { width:auto; }
-        .job-name { font-weight:600; white-space:normal; overflow-wrap:anywhere; }
-        .result-cell { white-space:normal; min-width:220px; overflow:visible; max-width:350px; }
+
+.scroll table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: .85rem;
+}
+
+.scroll th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 9px 6px;
+    border-bottom: 1px solid var(--line);
+    white-space: normal;
+    overflow-wrap: normal;
+    vertical-align: bottom;
+}
+
+.scroll td {
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.scroll tr:last-child td {
+    border-bottom: 0;
+}
+
+.job-name {
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.result-cell {
+    white-space: normal;
+    min-width: 0;
+    max-width: none;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.7;
+}
+
+/* Preserve the existing PDF button appearance */
+.scroll td:last-child .btn {
+    white-space: nowrap;
+    padding: 11px 12px;
+    font-size: .82rem;
+    border-radius: 10px;
+}
         @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
 
 
@@ -864,19 +908,29 @@ else if (type === 'GENERATE_PDF') {
         }
 
         $('jobs').innerHTML = `
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>JOB NAME</th>
-                        <th>TYPE</th>
-                        <th>STATUS</th>
-                        <th>RUN AT</th>
-                        <th>EXECUTION RESULT</th>
-                        <th>ACTION</th>
-                    </tr>
-                </thead>
-                <tbody>
+           <table>
+    <colgroup>
+        <col style="width:4%">
+        <col style="width:10%">
+        <col style="width:12%">
+        <col style="width:10%">
+        <col style="width:15%">
+        <col style="width:32%">
+        <col style="width:17%">
+    </colgroup>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>JOB NAME</th>
+            <th>TYPE</th>
+            <th>STATUS</th>
+            <th>RUN AT</th>
+            <th>EXECUTION RESULT</th>
+            <th>ACTION</th>
+        </tr>
+    </thead>
+    <tbody>
                     ${jobs.map(j => {
                         const execution = j.execution;
                         const result = normalizeResult(execution?.result);
